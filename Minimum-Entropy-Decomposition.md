@@ -13,19 +13,23 @@ Illumina adapter sequences
     5' ACACTCTTTCCCTACACGACGCTCTTCCGATCT
 ***
 
-FastQC can be used to visualize the quality of the Illumina run. 
+###FastQC can be used to visualize the quality of the Illumina run
 
 It can be run on the command line and also has a graphical interface (start X11)
 
-https://github.com/csf-ngs/fastqc
+<https://github.com/csf-ngs/fastqc>
 
-Usage:
-fastqc [-o output dir] [--(no)extract] [-f fastq|bam|sam] 
-           [-c contaminant file] seqfile1 .. seqfileN
+First change to the MED working directory. Start in your home directory (/home/yourname)
 
-{{{
-fastqc seqfile1 seqfile2 .. seqfileN -o output_dir
-}}}
+    cd marmic2017/MED
+
+Examine the help menu:
+
+   fastqc -h
+
+Run fastqc on raw Illumina files using regular expression to capture all R1 and R2 files
+
+   fastqc 1604*
 
 DESCRIPTION
 
