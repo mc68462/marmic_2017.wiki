@@ -49,7 +49,7 @@ Run bbmerge.sh as part of a for loop to run merge on each pair of read 1 and rea
 
     for f in 20160401 20160408 20160418 20160427
     do
-        /bioinf/software/bbmap/bbmap-35.14//bbmerge.sh in1=raw_fastq/$f.R1.fastq in2=raw_fastq/$f.R2.fastq    out=raw_fastq/$f.merged.fasta mismatches=0
+        /bioinf/software/bbmap/bbmap-35.14//bbmerge.sh in1=raw_fastq/$f.R1.fastq in2=raw_fastq/$f.R2.fastq out=raw_fastq/$f.merged.fasta mismatches=0
     done
 
 **2) Remove primer regions from reads
