@@ -64,7 +64,7 @@ Re-run fastqc on merged reads
     ../software/fastqc rafastq/*merged.fastq
 
 Examine quality of merged reads. Consider trying different settings for bbmerge.sh and check to see the effect on the quality of merged reads.
-***
+
 
 ###Convert fastq to fasta
 
