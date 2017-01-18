@@ -31,6 +31,8 @@ Examine the help menu:
 Run fastqc on raw Illumina files using regular expression to capture all R1 and R2 files
 
     ../software/fastqc 1604*
+
+Examine the output. Open the html file in a web browser.
 ***
 
 ###Merge overlapping read pairs
