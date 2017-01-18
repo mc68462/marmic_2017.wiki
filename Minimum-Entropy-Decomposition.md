@@ -38,7 +38,7 @@ Examine the output. Open the html file in a web browser. What happens towards th
 
 Illumina paired-end reads generated for 16S rRNA amplicons are overlapping and need to be merged to obtain a longer sequence or to use as a quality control of sequences that have 100% overlap. 
 
-How could we use sequences with 100% sequenced overlap to control for quality?
+How can we use sequences with 100% sequenced overlap to control for quality?
 
 Examine the help menu:
 
