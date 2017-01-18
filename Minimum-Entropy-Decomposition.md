@@ -65,11 +65,19 @@ Re-run fastqc on merged reads
 
 Examine quality of merged reads. Consider trying different settings for bbmerge.sh and check to see the effect on the quality of merged reads.
 ***
-###Remove primer regions from reads
 
-This part of the read is artificial - it came from a primer and must be removed for proper analysis - furthermore, trimming the primer should also ensure that any barcode sequence before the primer region is removed - barcodes can be located either within the read sequence or it is located within the Illumina adapter sequence and is read as a separate indexing read during the Illumina run. Primer trimming also ensures that the reads all contain the same start site. This is critical for MED.
+###Convert fastq to fasta
 
-Using trimming program cutadapt, each version of the degenerate primer must be searched for (see below). Install cutadapt into your home directory. Another program that can be used is trimmomatic. 
+    for f in 20160401 20160408 20160418 20160427
+    do
+    ./software/bbmap/bbmap-35.14/reformat.sh in=raw_fastq/$f.merged.fastq out=raw_fastq/$f.merged.fasta
+    done
+***
+###Remove primer sequence from merged reads
+
+This part of the read is artificial - it came from a primer and should be removed for proper analysis. Furthermore, trimming the primer should also ensure that any adapter sequence before the primer region is removed. Primer trimming also ensures that the reads all contain the same start site. This is critical for MED entropy analysis.
+
+Using trimming program cutadapt, each version of the degenerate primer must be searched for (see below).
 
 16S primers:
 >515F/1
@@ -79,34 +87,27 @@ GTGCCAGCMGCCGCGGTAA
 GGACTACHVGGGTWTCTAAT
 
 Used the 2 combinations of the forward and 18 combinations of the reverse to account for degeneracy. Forward and reverse primer trimming must be done separately.
-This seemed to work well.
 
-cutadapt command line (see bash script below for batch runs):
-
-For the reverse primer (-a):
- -a ATTAGATACCCTTGTAGTCC -a ATTAGAAACCCTTGTAGTCC -a ATTAGATACCCGTGTAGTCC -a ATTAGAAACCCGTGTAGTCC -a ATTAGATACCCCTGTAGTCC -a ATTAGAAACCCCTGTAGTCC -a ATTAGATACCCTGGTAGTCC -a ATTAGAAACCCTGGTAGTCC -a ATTAGATACCCGGGTAGTCC -a ATTAGAAACCCGGGTAGTCC -a ATTAGATACCCCGGTAGTCC -a ATTAGAAACCCCGGTAGTCC -a ATTAGATACCCTAGTAGTCC -a ATTAGAAACCCTAGTAGTCC -a ATTAGATACCCGAGTAGTCC -a ATTAGAAACCCGAGTAGTCC -a ATTAGATACCCAAGTAGTCC -a ATTAGATACCCAAGTAGTCC -e 0.2 -M 310
-
-For the forward primer (-g):
- -g GTGCCAGCAGCCGCGGTAA -g GTGCCAGCCGCCGCGGTAA -M 310 -e 0.2
-
+-a reverse primer
+-g forward primer
 -M = minimum length cutoff
 -e = error rate
 
-{{{
-#!/bin/bash
+First trim the forward read
 
-# forward read trimming
-for f in $(cat sample.list)
-do
-cutadapt -a ATTAGATACCCTTGTAGTCC -a ATTAGAAACCCTTGTAGTCC -a ATTAGATACCCGTGTAGTCC -a ATTAGAAACCCGTGTAGTCC -a ATTAGATACCCCTGTAGTCC -a ATTAGAAACCCCTGTAGTCC -a ATTAGATACCCTGGTAGTCC -a ATTAGAAACCCTGGTAGTCC -a ATTAGATACCCGGGTAGTCC -a ATTAGAAACCCGGGTAGTCC -a ATTAGATACCCCGGTAGTCC -a ATTAGAAACCCCGGTAGTCC -a ATTAGATACCCTAGTAGTCC -a ATTAGAAACCCTAGTAGTCC -a ATTAGATACCCGAGTAGTCC -a ATTAGAAACCCGAGTAGTCC -a ATTAGATACCCAAGTAGTCC -a ATTAGATACCCAAGTAGTCC -e 0.2 -M 310 $f.merged.fasta > $f.merged.cutadapt.F.fasta
-done
+    for f in 20160401 20160408 20160418 20160427
+    do
+        cutadapt -g GTGCCAGCAGCCGCGGTAA -g GTGCCAGCCGCCGCGGTAA -M 310 -e 0.2 $f.merged.fasta > $f.merged.cutadapt.F.fasta
+    done
 
-# reverse read trimming
-for f in $(cat sample.list)
-do
-cutadapt -g GTGCCAGCAGCCGCGGTAA -g GTGCCAGCCGCCGCGGTAA -M 310 -e 0.2 $f.merged.cutadapt.F.fasta > $f.merged.cutadapt.FR.fasta
-done
-}}}
+Then trim the reverse read from the forward-trimmed read
+
+for f in 20160401 20160408 20160418 20160427
+    do
+    cutadapt -a ATTAGATACCCTTGTAGTCC -a ATTAGAAACCCTTGTAGTCC -a ATTAGATACCCGTGTAGTCC -a ATTAGAAACCCGTGTAGTCC -a ATTAGATACCCCTGTAGTCC -a ATTAGAAACCCCTGTAGTCC -a ATTAGATACCCTGGTAGTCC -a ATTAGAAACCCTGGTAGTCC -a ATTAGATACCCGGGTAGTCC -a ATTAGAAACCCGGGTAGTCC -a ATTAGATACCCCGGTAGTCC -a ATTAGAAACCCCGGTAGTCC -a ATTAGATACCCTAGTAGTCC -a ATTAGAAACCCTAGTAGTCC -a ATTAGATACCCGAGTAGTCC -a ATTAGAAACCCGAGTAGTCC -a ATTAGATACCCAAGTAGTCC -a ATTAGATACCCAAGTAGTCC -e 0.2 -M 310 $f.merged.cutadapt.F.fasta > $f.merged.cutadapt.FR.fasta
+    done
+***
+
 --------------------------
 **Minimum Entropy Decomposition:
 -----------------------------
