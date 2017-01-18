@@ -1,3 +1,4 @@
+## Day 2 13:30-15:00
 ### 16S rRNA primer and Illumina adapter sequences
 ***
 16S rRNA Region V4 - 292 bp
