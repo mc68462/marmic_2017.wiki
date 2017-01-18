@@ -136,7 +136,7 @@ Check to see if our sed command did what we thought.
 
 Look at the help menu of sed to see how we would could run sed without having to write to a file.
 
-####Run MED (in theory)
+####Run MED (in theory - watch the demo)
 If you could run MED next, you would first check to make sure our sequence names are properly formatted and the correct number of samples are detected in our concatenated file.
 
     o-get-sample-info-from-fasta fastq_files/$f.merged.all.samples.fasta
