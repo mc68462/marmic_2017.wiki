@@ -1,8 +1,6 @@
 ### 16S rRNA primer and Illumina adapter sequences
 ***
-16S Illumina Tags
-
-Region V4 - 292 bp
+16S rRNA Region V4 - 292 bp
 
     >515F
     GTGCCAGCMGCCGCGGTAA
