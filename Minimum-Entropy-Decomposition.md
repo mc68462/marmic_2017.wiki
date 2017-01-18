@@ -28,13 +28,12 @@ Examine the help menu:
 
     ../software/fastqc -h
 
-Run fastqc on raw Illumina files using regular expression to capture all R1 and R2 files
+Run fastQC on raw Illumina files using regular expression to capture all R1 and R2 files
 
     ../software/fastqc raw_fastq/*.fastq
 
-Examine the output. Open the html file in a web browser.
+Examine the output. Open the html file in a web browser. What happens towards the end of reads 1 and 2?
 ***
-
 ###Merge overlapping read pairs
 
 Illumina paired-end reads generated for 16S rRNA amplicons are overlapping and need to be merged to obtain a longer sequence or to use as a quality control of sequences that have 100% overlap. 
@@ -49,10 +48,24 @@ Run bbmerge.sh as part of a for loop to run merge on each pair of read 1 and rea
 
     for f in 20160401 20160408 20160418 20160427
     do
-        /bioinf/software/bbmap/bbmap-35.14//bbmerge.sh in1=raw_fastq/$f.R1.fastq in2=raw_fastq/$f.R2.fastq out=raw_fastq/$f.merged.fasta mismatches=0
+        /bioinf/software/bbmap/bbmap-35.14/bbmerge.sh in1=raw_fastq/$f.R1.fastq in2=raw_fastq/$f.R2.fastq out=raw_fastq/$f.merged.fastq mismatches=0
     done
 
-**2) Remove primer regions from reads
+bbmerge.sh is quite 'smart'. It takes the extension you provide in your command line and outputs that file. Many merge programs provide merged fasta files but the generation of fastq files allow you to examine the quality of merged reads (fastQC).
+
+###Collect some stats about read length statistics
+
+    ./software/bbmap/bbmap-35.14/stats.sh raw_fastq/*merged.fastq
+
+Note that the stats print to screen. How would we save this to a file?
+
+Re-run fastqc on merged reads
+
+    ../software/fastqc raw_fastq/*merged.fastq
+
+Examine quality of merged reads. Consider trying different settings for bbmerge.sh and check to see the effect on the quality of merged reads.
+***
+###Remove primer regions from reads
 
 This part of the read is artificial - it came from a primer and must be removed for proper analysis - furthermore, trimming the primer should also ensure that any barcode sequence before the primer region is removed - barcodes can be located either within the read sequence or it is located within the Illumina adapter sequence and is read as a separate indexing read during the Illumina run. Primer trimming also ensures that the reads all contain the same start site. This is critical for MED.
 
