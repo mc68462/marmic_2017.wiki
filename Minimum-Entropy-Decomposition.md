@@ -12,7 +12,8 @@ Illumina adapter sequences
     5' P-GATCGGAAGAGCTCGTATGCCGTCTTCTGCTTG
     5' ACACTCTTTCCCTACACGACGCTCTTCCGATCT
 ***
-
+Pre-processing: begin with demultiplexed reads with separate files for R1 and R2 per sample
+***
 ###FastQC can be used to visualize the quality of the Illumina run
 
 It can be run on the command line and also has a graphical interface (start X11)
@@ -25,33 +26,21 @@ First change to the MED working directory. Start in your home directory (/home/y
 
 Examine the help menu:
 
-   fastqc -h
+    ../software/fastqc -h
 
 Run fastqc on raw Illumina files using regular expression to capture all R1 and R2 files
 
-   fastqc 1604*
+    ../software/fastqc 1604*
+***
 
-DESCRIPTION
+###Merge overlapping read pairs
 
-    FastQC reads a set of sequence files and produces from each one a quality
-    control report consisting of a number of different modules, each one of 
-    which will help to identify a different potential type of problem in your
-    data.
+Illumina paired-end reads generated for 16S rRNA amplicons are overlapping and need to be merged to obtain a longer sequence or to use as a quality control of sequences that have 100% overlap. 
 
-    html output from fastqc can be used to visualize a range of quality metrics
+How could we use sequences with 100% sequenced overlap to control for quality?
 
-**Pre-processing: begin with demultiplexed reads with separate files for R1 and R2 per sample - the correct demultiplexing method will depend on the source company or institute doing the sequencing
+    ./software/bbm -h
 
-**1) Merge overlapping pairs
-
-For amplicons, it is often 2x250 bp chemistry from either Illumina MiSeq or HiSeq. With MiSeq data, reads from the entire run can be given to you raw because the output is lower and usually the entire MiSeq flow cell is devoted to your single project. With HiSeq, because the 16S rRNA amplicons were likely a small part of a single lane multiplexed with samples from different projects, reads are usually sent in their already demultiplexed form. Make sure you know how they were demultiplexed (ie how many mismatches in the barcode were allowed).
-
-Use bbmerge.sh from the bbmap package (/bioinf/software/bbmap/bbmap-35.14/)
-
-Consider use of presets: 'strict', 'verystrict', 'ultrastrict', 'maxstrict', 'loose', 'veryloose', 'ultraloose', 'maxloose', 'fast'. Balance between false positives (FP) and merging rate. 
-Or use mismatches=0 (see bash script below for batch runs) - Teeling et al 2016 (eLife) and Chafee et al 2016 (ISME) 16S rRNA sequences were processed using this as the sole merging and quality filtering parameter. If using one of the presets above, consider whether you need to quality trim your reads. bbmerge.sh allows you to set this during the merging process.
-
-sample.list contains a list of unique sample ids that correspond to fastq files without the 'R1.fastq' and 'R2.fastq' extensions
 
 {{{
 #!/bin/bash
