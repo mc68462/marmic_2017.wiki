@@ -109,6 +109,7 @@ for f in 20160401 20160408 20160418 20160427
 
 ###Minimum Entropy Decomposition:
 
+####Re-formatting files for input
 All submitted reads are pooled together for decomposition. In theory it is alignment-based but Illumina start positions are all the same and thus do not have to be passed through a traditional aligner. However if there are Illumina adapters or random barcode pads present this will interfere with the entropy analysis.We trimmed primer and adapter, so alles gut. 
 
 MED is a part of the oligotyping github repository (https://github.com/meren/oligotyping)
