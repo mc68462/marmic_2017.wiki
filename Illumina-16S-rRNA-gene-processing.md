@@ -1,6 +1,7 @@
 ### 16S rRNA gene pipeline for generation of oligotypes (i.e., OTUs) using Minimum Entropy Decomposition
-# ---------------------------------
-'''''Preprocessing Illumina paired-end amplicon data - Overlapping Illumina reads'''''
+
+
+##Preprocessing Illumina paired-end amplicon data - Overlapping Illumina reads
 ---------------------------------------------------------------------------
 {{{
 16S Illumina Tags
