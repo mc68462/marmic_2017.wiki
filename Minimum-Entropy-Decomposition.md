@@ -80,10 +80,9 @@ This part of the read is artificial - it came from a primer and should be remove
 Using trimming program cutadapt, each version of the degenerate primer must be searched for (see below).
 
 16S primers:
-515F/1
+>515F/1
 GTGCCAGCMGCCGCGGTAA
-
-806R/2
+>806R/2
 GGACTACHVGGGTWTCTAAT
 
 Used the 2 combinations of the forward and 18 combinations of the reverse to account for degeneracy. Forward and reverse primer trimming must be done separately.
