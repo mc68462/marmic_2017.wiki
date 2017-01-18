@@ -30,7 +30,7 @@ Examine the help menu:
 
 Run fastqc on raw Illumina files using regular expression to capture all R1 and R2 files
 
-    ../software/fastqc 1604*
+    ../software/fastqc raw_fastq/*.fastq
 
 Examine the output. Open the html file in a web browser.
 ***
@@ -41,18 +41,17 @@ Illumina paired-end reads generated for 16S rRNA amplicons are overlapping and n
 
 How could we use sequences with 100% sequenced overlap to control for quality?
 
-    ./software/bbm -h
+Examine the help menu:
 
+    ./software/bbmap/bbmap-35.14/bbmerge.sh -h
 
-{{{
-#!/bin/bash
+Run bbmerge.sh as part of a for loop to run merge on each pair of read 1 and read 2
 
-for f in $(cat sample.list)
-do
-      /bioinf/software/bbmap/bbmap-35.14//bbmerge.sh in1=$f.R1.fastq in2=$f.R2.fastq out=$f.merged.fasta mismatches=0
-done
-}}}
-	
+    for f in 20160401 20160408 20160418 20160427
+    do
+        /bioinf/software/bbmap/bbmap-35.14//bbmerge.sh in1=raw_fastq/$f.R1.fastq in2=raw_fastq/$f.R2.fastq    out=raw_fastq/$f.merged.fasta mismatches=0
+    done
+
 **2) Remove primer regions from reads
 
 This part of the read is artificial - it came from a primer and must be removed for proper analysis - furthermore, trimming the primer should also ensure that any barcode sequence before the primer region is removed - barcodes can be located either within the read sequence or it is located within the Illumina adapter sequence and is read as a separate indexing read during the Illumina run. Primer trimming also ensures that the reads all contain the same start site. This is critical for MED.
