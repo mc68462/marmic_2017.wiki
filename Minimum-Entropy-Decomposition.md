@@ -1,5 +1,5 @@
 ### 16S rRNA primer and Illumina adapter sequences
-{{{
+---
 16S Illumina Tags
 
 Region V4 - 292 bp
@@ -13,7 +13,7 @@ Illumina adapter sequences
 
 5' P-GATCGGAAGAGCTCGTATGCCGTCTTCTGCTTG
 5' ACACTCTTTCCCTACACGACGCTCTTCCGATCT
-}}}
+---
 
 **FastQC can be used to visualize the quality of the Illumina run. 
 
