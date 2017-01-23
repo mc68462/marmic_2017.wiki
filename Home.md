@@ -1,1 +1,1 @@
-Parts of this tutorial were modeled from https://github.com/genomewalker/microbeco2015/wiki
+Parts of this tutorial were modeled from Antonio Fernandez-Guerra course wiki: https://github.com/genomewalker/microbeco2015/wiki
