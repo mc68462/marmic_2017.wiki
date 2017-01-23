@@ -1,1 +1,1 @@
-Welcome to the marmic_2017 wiki!
+Parts of this tutorial were modeled from https://github.com/genomewalker/microbeco2015/wiki
