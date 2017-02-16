@@ -26,7 +26,8 @@ In relational databases sets of tables are used for data representation. Each tw
 | 105       | 3 |  1 | 345   |
 | 106       | 4 | 1276 | 2 |
 
-In this course you have already or will be using two programs which rely on a relational database backend. These are the genome annotation system GenDB/JCoast and the metagenome visualization tool anvi’o. So each time you run them and information is displayed the programs retrieve data from the database. 
+In this course you have already or will be using two programs which are connected to relational databases. These are the genome annotation system GenDB/JCoast and the metagenome visualization tool anvi’o. So each time you run them and information is displayed the programs retrieve data from the database using a database management system like e.g. MySQL or SQLite.
 
 ***
 ### SQL
+The programming language for interacting with the database management system is called SQL (structured query language).  
