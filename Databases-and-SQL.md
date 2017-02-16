@@ -30,4 +30,39 @@ In this course you have already or will be using two programs which are connecte
 
 ***
 ### SQL
-The programming language for interacting with the database management system is called SQL (structured query language).  
+The programming language for interacting with the database management system is called SQL (structured query language). SQL follows a formal syntax and includes commands, functions and variables (of which some are listed below).
+
+* Creating tables in a database (CREATE TABLE)
+* Populating tables with data (INSERT)
+* Querying data (SELECT)
+* Connecting tables (JOIN)
+* Deleting data from tables (DELETE)
+
+**SELECT statement components:**
+
+| Component | Purpose |
+|:--------:|:------:|
+| SELECT | determines which columns to include in the query's result set |
+| FROM | identifies the tables from which to draw data and how the tables should be joined |
+| WHERE | filters out unwanted data  |
+| ORDER BY | sorts the rows of the final result set by one or more columns |
+| LIMIT | constrain number of rows in a result set |
+
+```
+SELECT * FROM Table1 WHERE Column1 = 2;
+SELECT Column1, Column2 FROM Table1 WHERE Column1 = 2;
+SELECT Column1, Column2 FROM Table1 WHERE Column2 = 'something';
+```
+
+**Operators in WHERE clause:**
+
+| Operator | Description |
+|:--------:|:------:|
+| = | equal |
+| != | not equal |
+| > or < | greater or smaller than |
+| >= or <= | greater or smaller than or equal |
+| BETWEEN | between an inclusive range |
+| LIKE | search for a pattern |
+
+_For text fields single quotes are required. Numeric fields should not be enclosed in quotes._
