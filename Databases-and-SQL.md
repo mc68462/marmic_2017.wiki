@@ -3,9 +3,10 @@ Databases are an organized collection of data (e.g. tables, reports, ...) and ar
 
 ***
 ###Relational databases
-In relational databases sets of tables are used for data representation. Each two-dimensional table holds different type of data in each column and a record in each row. Redundant data is used to link records in different tables. 
+In relational databases sets of tables are used for data representation. Each two-dimensional table holds different type of data in each column and a record in each row. Redundant data is used to link records in different tables. In the following example the **Table 1** holds information about all contigs of our metagenome and the **Table 2** holds information about all genes in our metagenome. Each table contains a column which is the "primary key". This means ... . The second table additionally contains a column that is a foreign key, originating from the primary key of Table 1. This is the column that links the data in Table 1 with the data in Table 2. 
 
 Table 1 including contig information:
+
 | contig_ID | length | GC |
 |:--------:|:------:|:------:|
 | 1       | 17050 | 55.6 |
@@ -15,6 +16,7 @@ Table 1 including contig information:
 | 5       | 7692       | 54.3 |
 
 Table 2 including gene information:
+
 | gene_ID | contig_ID | start | stop |
 |:--------:|:------:|:------:|:------:|
 | 101       | 1 | 3  | 1400 |
@@ -23,6 +25,8 @@ Table 2 including gene information:
 | 104       | 2 | 55  | 589 |
 | 105       | 3 |  1 | 345   |
 | 106       | 4 | 1276 | 2 |
+
+
 
 ***
 ### SQL
