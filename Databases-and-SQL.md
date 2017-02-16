@@ -5,22 +5,24 @@ Databases are an organized collection of data (e.g. tables, reports, ...) and ar
 ###Relational databases
 In relational databases sets of tables are used for data representation. Each two-dimensional table holds different type of data in each column and a record in each row. Redundant data is used to link records in different tables. 
 
-| customer_ID | l_name | f_name |
+Table 1 including contig information:
+| contig_ID | length | GC |
 |:--------:|:------:|:------:|
-| 1       | Chafee | Meghan |
-| 2       | Krüger | Karen  |
-| 3       | Avci   | Burak  |
-| 4      |  Francis   | Ben       |
-| 5       | Kappelmann       | Lennart |
+| 1       | 17050 | 55.6 |
+| 2       | 33567 | 45.9  |
+| 3       | 108000  | 33.7 |
+| 4      |  598   | 45.7 |
+| 5       | 7692       | 54.3 |
 
-| account_ID | customer_ID | balance | type |
+Table 2 including gene information:
+| gene_ID | contig_ID | start | stop |
 |:--------:|:------:|:------:|:------:|
-| 101       | 1 | 75  | Checking |
-| 102       | 2 | 50  | Saving   |
-| 103       | 3 | 30  | Saving   |
-| 104       | 4 | 55  | Checking |
-| 105       | 5 |  60 | Saving   |
-| 106       | 2 | 100 | Checking |
+| 101       | 1 | 3  | 1400 |
+| 102       | 1 | 1600  | 1453 |
+| 103       | 1 | 1789  | 2354   |
+| 104       | 2 | 55  | 589 |
+| 105       | 3 |  1 | 345   |
+| 106       | 4 | 1276 | 2 |
 
 ***
 ### SQL
