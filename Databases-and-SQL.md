@@ -8,7 +8,7 @@ In relational databases sets of tables are used for data representation. Each tw
 **Table 1 including contig information:**
 
 | contig_ID | length | GC |
-|:----- ---:|:------:|:------:|
+|:--------:|:------:|:------:|
 | 1       | 17050 | 55.6 |
 | 2       | 33567 | 45.9  |
 | 3       | 108000  | 33.7 |
