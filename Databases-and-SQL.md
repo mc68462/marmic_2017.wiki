@@ -1,21 +1,21 @@
 ### Introduction
-Databases are an organized collection of data (e.g. tables, reports, ...) and are extremely useful for large amounts of data, when using plain text files to store all your information is not feasible anymore. In order to access data in such databases one would use a database management system that simplifies the access via rapid search and retrieval of data. There are different types of databases and database management systems (see [here](https://en.wikipedia.org/wiki/Database) if you want to know more). But we will focus on [relational databases](https://en.wikipedia.org/wiki/Relational_database) today.
+Databases are an organized collection of data (e.g. tables, reports, ...) and are extremely useful for large amounts of data, when using plain text files to store all your information is not feasible anymore. In order to access data in such databases one would use a database management system that simplifies the access via rapid search and retrieval of data. There are different types of databases and database management systems (see [here](https://en.wikipedia.org/wiki/Database) if you want to know more). But we will only shortly touch [relational databases](https://en.wikipedia.org/wiki/Relational_database) today.
 
 ***
-###Relational databases
+### Relational databases
 In relational databases sets of tables are used for data representation. Each two-dimensional table holds different type of data in each column and a record in each row. Redundant data is used to link records in different tables. In the following example the **Table 1** holds information about all contigs of our metagenome and the **Table 2** holds information about all genes in our metagenome. Each table contains one column which must be specified as the "primary key". This means that the value in this column needs to be unique for each row to be able to distinguish the different records in the table. The second table additionally contains a column that is a so called "foreign key", originating from the primary key of Table 1. This is the column that links the data in Table 1 with the data in Table 2. 
 
-Table 1 including contig information:
+**Table 1 including contig information:**
 
 | contig_ID | length | GC |
-|:--------:|:------:|:------:|
+|:----- ---:|:------:|:------:|
 | 1       | 17050 | 55.6 |
 | 2       | 33567 | 45.9  |
 | 3       | 108000  | 33.7 |
 | 4      |  598   | 45.7 |
 | 5       | 7692       | 54.3 |
 
-Table 2 including gene information:
+**Table 2 including gene information:**
 
 | gene_ID | contig_ID | start | stop |
 |:--------:|:------:|:------:|:------:|
@@ -26,7 +26,7 @@ Table 2 including gene information:
 | 105       | 3 |  1 | 345   |
 | 106       | 4 | 1276 | 2 |
 
-In this course you have already been using two programs which rely on a relational database backend. These are the genomes annotation system GenDB/JCoast and the metagenome visualization tool anvi’o.  
+In this course you have already or will be using two programs which rely on a relational database backend. These are the genome annotation system GenDB/JCoast and the metagenome visualization tool anvi’o. So each time you run them and information is displayed the programs retrieve data from the database. 
 
 ***
 ### SQL
