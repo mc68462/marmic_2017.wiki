@@ -3,7 +3,24 @@ Databases are an organized collection of data (e.g. tables, reports, ...) and ar
 
 ***
 ###Relational databases
-In relational databases sets of tables are used for data representation. Redundant data is used to link records in different tables. 
+In relational databases sets of tables are used for data representation. Each two-dimensional table holds different type of data in each column and a record in each row. Redundant data is used to link records in different tables. 
+
+| customer_ID | l_name | f_name |
+|:--------:|:------:|:------:|
+| 1       | Chafee | Meghan |
+| 2       | Krüger | Karen  |
+| 3       | Avci   | Burak  |
+| 4      |  Francis   | Ben       |
+| 5       | Kappelmann       | Lennart |
+
+| account_ID | customer_ID | balance | type |
+|:--------:|:------:|:------:|:------:|
+| 101       | 1 | 75  | Checking |
+| 102       | 2 | 50  | Saving   |
+| 103       | 3 | 30  | Saving   |
+| 104       | 4 | 55  | Checking |
+| 105       | 5 |  60 | Saving   |
+| 106       | 2 | 100 | Checking |
 
 ***
 ### SQL
