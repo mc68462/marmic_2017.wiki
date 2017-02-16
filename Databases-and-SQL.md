@@ -3,7 +3,7 @@ Databases are an organized collection of data (e.g. tables, reports, ...) and ar
 
 ***
 ###Relational databases
-In relational databases sets of tables are used for data representation. Each two-dimensional table holds different type of data in each column and a record in each row. Redundant data is used to link records in different tables. In the following example the **Table 1** holds information about all contigs of our metagenome and the **Table 2** holds information about all genes in our metagenome. Each table contains a column which is the "primary key". This means ... . The second table additionally contains a column that is a foreign key, originating from the primary key of Table 1. This is the column that links the data in Table 1 with the data in Table 2. 
+In relational databases sets of tables are used for data representation. Each two-dimensional table holds different type of data in each column and a record in each row. Redundant data is used to link records in different tables. In the following example the **Table 1** holds information about all contigs of our metagenome and the **Table 2** holds information about all genes in our metagenome. Each table contains one column which must be specified as the "primary key". This means that the value in this column needs to be unique for each row to be able to distinguish the different records in the table. The second table additionally contains a column that is a so called "foreign key", originating from the primary key of Table 1. This is the column that links the data in Table 1 with the data in Table 2. 
 
 Table 1 including contig information:
 
@@ -26,7 +26,7 @@ Table 2 including gene information:
 | 105       | 3 |  1 | 345   |
 | 106       | 4 | 1276 | 2 |
 
-
+In this course you have already been using two programs which rely on a relational database backend. These are the genomes annotation system GenDB/JCoast and the metagenome visualization tool anvi’o.  
 
 ***
 ### SQL
