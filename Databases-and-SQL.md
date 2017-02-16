@@ -68,6 +68,7 @@ SELECT Column1, Column2 FROM Table1 WHERE Column2 = 'something';
 _For text fields single quotes are required. Numeric fields should not be enclosed in quotes._
 
 **JOIN statement:**
+
 The JOIN statement is used to combine entries from two or more tables based on a common field between them. There are different types of JOINs. The most commonly used one is the INNER JOIN that returns all of the records in table 1 that have a matching record in table 2. Other types of JOINs are nicely described and visualized [here](https://www.codeproject.com/kb/database/visual_sql_joins.aspx).
 
 ```
